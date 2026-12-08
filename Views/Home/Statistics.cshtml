@@ -1,0 +1,62 @@
+﻿@{
+    ViewData["Title"] = "Статистика";
+}
+
+<div class="py-4">
+    <a asp-controller="Home" asp-action="Index">← На головну</a>
+    <h1 class="mt-3">Товари за категоріями</h1>
+
+    <div style="height: 280px; max-width: 720px;">
+        <canvas id="productsChart" role="img"
+                aria-label="Кількість товарів за категоріями"></canvas>
+    </div>
+
+    <p id="chartMessage" role="status"></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    async function loadProductsChart() {
+        const message = document.getElementById('chartMessage');
+
+        try {
+            const response = await fetch('/api/stats/products-by-category');
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+
+            const statistics = await response.json();
+            if (statistics.length === 0) {
+                message.textContent = 'Категорій поки немає.';
+                return;
+            }
+
+            new Chart(document.getElementById('productsChart'), {
+                type: 'bar',
+                data: {
+                    labels: statistics.map(item => item.category),
+                    datasets: [{
+                        label: 'Кількість товарів',
+                        data: statistics.map(item => item.count),
+                        backgroundColor: '#0d6efd',
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { precision: 0 }
+                        }
+                    }
+                }
+            });
+        } catch (error) {
+            message.textContent = 'Не вдалося завантажити діаграму.';
+            console.error(error);
+        }
+    }
+
+    loadProductsChart();
+</script>

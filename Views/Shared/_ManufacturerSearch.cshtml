@@ -1,0 +1,30 @@
+﻿namespace lab_web.Views.Shared
+{
+    public class _ManufacturerSearch
+    {
+        <link rel="stylesheet"
+              href="https://cdn.jsdelivr.net/npm/select2@@4.0.13/dist/css/select2.min.css" />
+
+        <script src="https://cdn.jsdelivr.net/npm/select2@@4.0.13/dist/js/select2.min.js"></script>
+        <script>
+            $(function () {
+                $('#ManufacturerId').select2({
+                    width: '100%',
+                    placeholder: 'Введіть щонайменше 3 символи',
+                    minimumInputLength: 3,
+                    ajax: {
+                        url: '/api/ApiManufacturers/search',
+                        dataType: 'json',
+                        delay: 300,
+                        data: function (params) {
+                            return { q: params.term };
+                        },
+                        processResults: function (data) {
+                            return { results: data };
+                        }
+                    }
+                });
+            });
+        </script>
+    }
+}

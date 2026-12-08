@@ -1,0 +1,92 @@
+﻿@{
+    ViewData["Title"] = "Головна";
+}
+
+<div class="py-4">
+    <h1>Каталог товарів</h1>
+
+    <nav aria-label="Розділи каталогу" class="d-flex flex-wrap gap-2 mt-3">
+        <a class="btn btn-primary" asp-controller="Products" asp-action="Index">
+            Товари
+        </a>
+        <a class="btn btn-outline-primary" asp-controller="Categories" asp-action="Index">
+            Категорії
+        </a>
+        <a class="btn btn-outline-primary" asp-controller="Manufacturers" asp-action="Index">
+            Виробники
+        </a>
+        <a class="btn btn-outline-primary" asp-controller="Home" asp-action="Statistics">
+            Статистика
+        </a>
+        <a class="btn btn-outline-primary" asp-controller="Home" asp-action="Notes">
+            Нотатки
+        </a>
+    </nav>
+
+    <section class="mt-4">
+        <h2 class="h4">Перевірка API</h2>
+        <div class="list-group">
+            <a class="list-group-item list-group-item-action" href="/api/ApiProducts">
+                Товари — JSON
+            </a>
+            <a class="list-group-item list-group-item-action" href="/api/ApiCategories">
+                Категорії — JSON
+            </a>
+            <a class="list-group-item list-group-item-action" href="/api/ApiManufacturers">
+                Виробники — JSON
+            </a>
+            <a class="list-group-item list-group-item-action"
+               href="/api/ApiProducts?skip=0&amp;limit=1">
+                Пагінація — по одному товару на сторінку
+            </a>
+        </div>
+    </section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    async function loadProductsChart() {
+        const message = document.getElementById('chartMessage');
+
+        try {
+            const response = await fetch('/api/stats/products-by-category');
+
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+
+            const statistics = await response.json();
+
+            if (statistics.length === 0) {
+                message.textContent = 'Категорій поки немає.';
+                return;
+            }
+
+            new Chart(document.getElementById('productsChart'), {
+                type: 'bar',
+                data: {
+                    labels: statistics.map(item => item.category),
+                    datasets: [{
+                        label: 'Кількість товарів',
+                        data: statistics.map(item => item.count),
+                        backgroundColor: '#0d6efd',
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { precision: 0 }
+                        }
+                    }
+                }
+            });
+        } catch (error) {
+            message.textContent = 'Не вдалося завантажити діаграму.';
+            console.error(error);
+        }
+    }
+
+    loadProductsChart();
+</script>
