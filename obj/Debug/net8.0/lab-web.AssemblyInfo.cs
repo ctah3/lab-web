@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("lab-web")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a41ba1f312ad22ac37f3faabf82a1090ccf785c3")]
 [assembly: System.Reflection.AssemblyProductAttribute("lab-web")]
 [assembly: System.Reflection.AssemblyTitleAttribute("lab-web")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
